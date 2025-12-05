@@ -3,11 +3,11 @@ server:
 
 spring:
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
+    driver-class-name: org.postgresql.Driver
     # 优先读取环境变量，本地开发使用默认值
-    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/oceanchain_db?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai}
-    username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:yanglian123456}
+    url: ${MYSQL_URL:jdbc:postgresql://localhost:5432/oceanchain_db}
+    username: ${MYSQL_USER:postgres}
+    password: ${MYSQL_PASSWORD:yourpassword}
 
 mybatis:
   # 指定 XML 文件的位置

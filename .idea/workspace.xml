@@ -4,12 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5c289896-649c-4afe-b546-28b8ac70eaad" name="更改" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HouDuan/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/HouDuan/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HouDuan/src/main/java/com/oceanchain/backend/config/WebConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/HouDuan/src/main/java/com/oceanchain/backend/config/WebConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/HouDuan/src/main/java/com/oceanchain/backend/controller/InfoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/HouDuan/src/main/java/com/oceanchain/backend/controller/InfoController.java" afterDir="false" />
-    </list>
+    <list default="true" id="5c289896-649c-4afe-b546-28b8ac70eaad" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -89,7 +84,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1764896326410</updated>
-      <workItem from="1764896327969" duration="2751000" />
+      <workItem from="1764896327969" duration="3390000" />
     </task>
     <servers />
   </component>
