@@ -14,7 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin(origins = "*") // 允许前端跨域访问
+// @CrossOrigin 已移除，由全局配置 WebConfig 接管
 public class InfoController {
 
     @Autowired
