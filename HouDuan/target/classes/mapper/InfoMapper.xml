@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.oceanchain.backend.mapper.InfoMapper">
+
+    <resultMap id="NewsResultMap" type="com.oceanchain.backend.pojo.News">
+        <id property="id" column="id"/>
+        <result property="date" column="publish_date"/>
+        <result property="title" column="title"/>
+        <result property="desc" column="description"/>
+    </resultMap>
+
+    <resultMap id="TeamResultMap" type="com.oceanchain.backend.pojo.TeamMember">
+        <id property="dbId" column="id"/>
+        <result property="id" column="display_id"/>
+        <result property="name" column="name"/>
+        <result property="role" column="role"/>
+        <result property="img" column="img_url"/>
+    </resultMap>
+    
+    <resultMap id="JobResultMap" type="com.oceanchain.backend.pojo.Job">
+        <id property="id" column="id"/>
+        <result property="title" column="title"/>
+        <result property="loc" column="location"/>
+        <result property="type" column="type"/>
+    </resultMap>
+
+    <select id="selectAllNews" resultMap="NewsResultMap">
+        SELECT id, publish_date, title, description FROM news ORDER BY id DESC
+    </select>
+
+    <select id="selectAllTeam" resultMap="TeamResultMap">
+        SELECT id, display_id, name, role, img_url FROM team ORDER BY id ASC
+    </select>
+
+    <select id="selectAllJobs" resultMap="JobResultMap">
+        SELECT id, title, location, type FROM job ORDER BY id ASC
+    </select>
+
+</mapper>
