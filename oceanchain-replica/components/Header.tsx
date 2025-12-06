@@ -31,18 +31,18 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
           {/* Custom SVG Logo - Refined Geometric Mountain/A Shape */}
           <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]">
-                {/* Outer Circle */}
-                <circle cx="50" cy="50" r="45" stroke="#000000" strokeWidth="6" className="opacity-100" />
+                {/* Outer Ring */}
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
-                {/* Inner Geometric Shape - Two Triangles forming 'A' or Mountain */}
-                {/* Left Triangle part */}
-                <path d="M30 75 L50 25 L50 75 Z" fill="none" stroke="black" strokeWidth="8" strokeLinejoin="round" />
-                <path d="M30 75 L50 25 L50 75 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
-                
-                {/* Right Triangle part */}
-                <path d="M70 75 L50 45 L50 75 Z" fill="none" stroke="black" strokeWidth="8" strokeLinejoin="round" />
-                <path d="M70 75 L50 45 L50 75 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+                {/* Inner Geometric Shape */}
+                {/* Left Trapezoid (Upper Left part) - Slightly larger, more prominent */}
+                {/* Points: (Top Peak of A, slightly left), (Bottom Left Base), (Mid-Bottom), (Mid-Upper) */}
+                <path d="M45 25 L25 75 L45 75 L55 50 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+
+                {/* Right Triangle (Lower Right part) - Open style */}
+                {/* Points: (Mid-Upper, connects near trapezoid), (Bottom Right Base), (Mid-Right slant), but open */}
+                {/* Creating a triangle that nests with the trapezoid but open on the right slant */}
+                <path d="M50 35 L75 75 L50 75" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
              </svg>
              
              {/* Ambient Glow */}
