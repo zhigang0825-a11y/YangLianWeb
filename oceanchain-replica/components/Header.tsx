@@ -34,32 +34,45 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 {/* Outer Ring */}
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
-                {/* Inner Geometric Shape */}
-                {/* Left Isosceles Trapezoid - Moved left more for visual center */}
-                {/* Top base shorter, bottom base longer, symmetric around center */}
-                {/* Left base: 22, Right base: 48 -> width 26. Top: 28 (narrower) */}
-                {/* Centering adjustment: Shift left by ~3 units */}
+                {/* Inner Geometric Shape - Refined based on original "Mountain/A" concept */}
+                
+                {/* Left Trapezoid (The main body of the "A") */}
+                {/* Top point: (50, 25) - The peak */}
+                {/* Bottom Left: (25, 75) */}
+                {/* Bottom Right (inner): (45, 75) - Not full width, leaving space for right triangle */}
+                {/* Inner Top: (55, 45) ? No, it's a trapezoid shape forming the left leg and top. */}
+                {/* Let's trace the "Left Part" of a split "A": */}
+                {/* It goes from bottom-left, up to peak, down a bit on the right side, then cuts back left? No. */}
+                {/* It is a simple trapezoid: /_| shape but slanted. */}
+                {/* Let's try coordinates for a standard "Left Half of A" */}
                 <path
-                  d="M25 70 L40 28 L58 28 L43 70 Z"
+                  d="M48 25 L28 75 L48 75 L58 50 Z"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
                   strokeLinejoin="round"
                 />
 
-                {/* Right Open Triangle - Moved left to reduce gap and center */}
-                {/* Base and left side */}
+                {/* Right Triangle (The small foot on the right) */}
+                {/* Fits under the "overhang" of the left part, but separated by a gap. */}
+                {/* Shape: A small triangle in the bottom-right corner. */}
+                {/* Top of this triangle: (62, 50) - Aligned with the cut of the trapezoid */}
+                {/* Bottom Right: (72, 75) */}
+                {/* Bottom Left: (52, 75) */}
+                {/* But right slant is open (2/3 length) */}
+                
+                {/* Base + Left Side */}
                 <path
-                  d="M55 74 L75 74 M55 74 L68 44"
+                  d="M55 75 L75 75 M55 75 L65 50"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
-                {/* Right slant (only 2/3 length, leaves bottom gap) */}
+                {/* Right Slant (Partial) */}
                 <path
-                  d="M68 44 L77 60"
+                  d="M65 50 L72 68"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
