@@ -35,20 +35,22 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
                 {/* Inner Geometric Shape */}
-                {/* Left Isosceles Trapezoid - shifted up slightly */}
-                {/* Top base shorter, bottom base longer, symmetric */}
+                {/* Left Isosceles Trapezoid - Moved left more for visual center */}
+                {/* Top base shorter, bottom base longer, symmetric around center */}
+                {/* Left base: 22, Right base: 48 -> width 26. Top: 28 (narrower) */}
+                {/* Centering adjustment: Shift left by ~3 units */}
                 <path
-                  d="M28 68 L43 28 L63 28 L46 68 Z"
+                  d="M25 70 L40 28 L58 28 L43 70 Z"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
                   strokeLinejoin="round"
                 />
 
-                {/* Right Open Triangle - left/base solid, right slant 2/3 length, with gap to the base */}
+                {/* Right Open Triangle - Moved left to reduce gap and center */}
                 {/* Base and left side */}
                 <path
-                  d="M60 72 L80 72 M60 72 L73 44"
+                  d="M55 74 L75 74 M55 74 L68 44"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
@@ -57,7 +59,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 />
                 {/* Right slant (only 2/3 length, leaves bottom gap) */}
                 <path
-                  d="M73 44 L82 60"
+                  d="M68 44 L77 60"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
