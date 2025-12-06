@@ -35,24 +35,34 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
                 {/* Inner Geometric Shape */}
-                {/* Left Trapezoid - Moved slightly UP */}
-                {/* Old: M42 25 L22 75 L42 75 L52 50 Z */}
-                {/* Moving up by reducing Y values slightly (e.g. -5) */}
-                <path d="M42 20 L22 70 L42 70 L52 45 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+                {/* Left Isosceles Trapezoid - shifted up slightly */}
+                {/* Top base shorter, bottom base longer, symmetric */}
+                <path
+                  d="M30 68 L45 28 L65 28 L48 68 Z"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                />
 
-                {/* Right Triangle - Corrected Right Slant Gap */}
-                {/* The user says: "Right slant has line, but only 2/3 length" */}
-                {/* "Not left slant" -> The left side of this triangle (internal side) is solid. */}
-                {/* Shape: Top(58, 35) -> Bottom Right(78, 75) -> Bottom Left(53, 75) -> Back to Top */}
-                {/* Right Slant: From Top(58,35) to Bottom Right(78,75). This line should have a gap at the bottom? Or top? */}
-                {/* "Right slant not fully connected to bottom right line... 1/3 empty" usually means the line stops before hitting bottom corner. */}
-                
-                {/* Let's draw: */}
-                {/* 1. Base + Left side (Solid) */}
-                <path d="M53 75 L78 75 M53 75 L58 35" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                
-                {/* 2. Right Slant (Partial) - From Top down to 2/3 */}
-                <path d="M58 35 L71.3 61.6" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" />
+                {/* Right Open Triangle - left/base solid, right slant 2/3 length, with gap to the base */}
+                {/* Base and left side */}
+                <path
+                  d="M62 72 L82 72 M62 72 L75 44"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                {/* Right slant (only 2/3 length, leaves bottom gap) */}
+                <path
+                  d="M75 44 L84 60"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
              </svg>
              
              {/* Ambient Glow */}
