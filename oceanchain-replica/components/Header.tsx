@@ -38,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 {/* Left Isosceles Trapezoid - shifted up slightly */}
                 {/* Top base shorter, bottom base longer, symmetric */}
                 <path
-                  d="M30 68 L45 28 L65 28 L48 68 Z"
+                  d="M28 68 L43 28 L63 28 L46 68 Z"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 {/* Right Open Triangle - left/base solid, right slant 2/3 length, with gap to the base */}
                 {/* Base and left side */}
                 <path
-                  d="M62 72 L82 72 M62 72 L75 44"
+                  d="M60 72 L80 72 M60 72 L73 44"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 />
                 {/* Right slant (only 2/3 length, leaves bottom gap) */}
                 <path
-                  d="M75 44 L84 60"
+                  d="M73 44 L82 60"
                   fill="none"
                   stroke="white"
                   strokeWidth="4"
