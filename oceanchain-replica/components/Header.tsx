@@ -29,20 +29,26 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
           onClick={() => handleMobileNavigate('intro')}
         >
           {/* Custom SVG Logo - Refined Geometric Mountain/A Shape */}
-          <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <div className="relative w-10 h-10 md:w-12 md:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105">
              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]">
                 {/* Outer Ring */}
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
                 {/* Inner Geometric Shape */}
-                {/* Left Trapezoid (Upper Left part) - Slightly larger, more prominent */}
-                {/* Points: (Top Peak of A, slightly left), (Bottom Left Base), (Mid-Bottom), (Mid-Upper) */}
-                <path d="M45 25 L25 75 L45 75 L55 50 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+                {/* Left Trapezoid - Moved slightly left to increase gap */}
+                <path d="M42 25 L22 75 L42 75 L52 50 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
 
-                {/* Right Triangle (Lower Right part) - Open style */}
-                {/* Points: (Mid-Upper, connects near trapezoid), (Bottom Right Base), (Mid-Right slant), but open */}
-                {/* Creating a triangle that nests with the trapezoid but open on the right slant */}
-                <path d="M50 35 L75 75 L50 75" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                {/* Right Open Triangle - Moved slightly right, right slant has gap */}
+                {/* Starting from top-mid, going down to bottom right, then left along base, but right side is not fully connected */}
+                {/* M58 35: Start point (top of nested part) */}
+                {/* L78 75: Bottom right corner */}
+                {/* L58 75: Bottom left of this triangle */}
+                {/* To make the right slant open/gap: We draw base and left side, then partial right side? */}
+                {/* Or user said "right slant not fully connected to bottom right line" */}
+                {/* Let's interpret: The path goes from Top -> Bottom Right (Gap) -> Bottom Left -> Top */}
+                <path d="M58 35 L78 75 M78 75 L53 75" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                {/* Right slant partial line - leaving 1/3 gap from top */}
+                <path d="M58 35 L70 59" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" />
              </svg>
              
              {/* Ambient Glow */}
