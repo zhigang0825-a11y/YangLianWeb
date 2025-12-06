@@ -62,7 +62,7 @@ export const ParticleBackground: React.FC = () => {
     };
 
     // --- Particles ---
-    const particleCount = 8000; // 增加粒子数量
+    const particleCount = 8000; // 设置为 8000 (PC 和移动端统一)
     const geometry = new THREE.BufferGeometry(); 
     const positions = new Float32Array(particleCount * 3); 
     const colors = new Float32Array(particleCount * 3);    

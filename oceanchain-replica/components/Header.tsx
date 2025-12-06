@@ -28,19 +28,25 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
           className="flex items-center gap-3 md:gap-4 cursor-pointer group relative z-50"
           onClick={() => handleMobileNavigate('intro')}
         >
-          {/* Custom SVG Logo */}
+          {/* Custom SVG Logo - Refined Geometric Mountain/A Shape */}
           <div className="relative w-8 h-8 md:w-10 md:h-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
              <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]">
-                {/* Outer Ring */}
-                <circle cx="50" cy="50" r="45" stroke="#3b82f6" strokeWidth="5" className="opacity-100" />
-                {/* Inner Geometric Shape (Triangle Split) */}
-                <path d="M45 25L25 75H40L45 60L50 75H75L45 25Z" fill="#3b82f6" stroke="#3b82f6" strokeWidth="2" strokeLinejoin="round" className="opacity-90" />
-                {/* Tech Accent */}
-                <path d="M60 50L75 75" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round" className="opacity-0" />
+                {/* Outer Circle */}
+                <circle cx="50" cy="50" r="45" stroke="#000000" strokeWidth="6" className="opacity-100" />
+                <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
+                
+                {/* Inner Geometric Shape - Two Triangles forming 'A' or Mountain */}
+                {/* Left Triangle part */}
+                <path d="M30 75 L50 25 L50 75 Z" fill="none" stroke="black" strokeWidth="8" strokeLinejoin="round" />
+                <path d="M30 75 L50 25 L50 75 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+                
+                {/* Right Triangle part */}
+                <path d="M70 75 L50 45 L50 75 Z" fill="none" stroke="black" strokeWidth="8" strokeLinejoin="round" />
+                <path d="M70 75 L50 45 L50 75 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
              </svg>
              
              {/* Ambient Glow */}
-             <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
+             <div className="absolute inset-0 bg-white/10 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity duration-300"></div>
           </div>
 
           {/* Company Name Text */}
