@@ -35,20 +35,24 @@ export const Header: React.FC<HeaderProps> = ({ activePage, onNavigate }) => {
                 <circle cx="50" cy="50" r="45" stroke="white" strokeWidth="4" className="opacity-100" />
                 
                 {/* Inner Geometric Shape */}
-                {/* Left Trapezoid - Moved slightly left to increase gap */}
-                <path d="M42 25 L22 75 L42 75 L52 50 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
+                {/* Left Trapezoid - Moved slightly UP */}
+                {/* Old: M42 25 L22 75 L42 75 L52 50 Z */}
+                {/* Moving up by reducing Y values slightly (e.g. -5) */}
+                <path d="M42 20 L22 70 L42 70 L52 45 Z" fill="none" stroke="white" strokeWidth="4" strokeLinejoin="round" />
 
-                {/* Right Open Triangle - Moved slightly right, right slant has gap */}
-                {/* Starting from top-mid, going down to bottom right, then left along base, but right side is not fully connected */}
-                {/* M58 35: Start point (top of nested part) */}
-                {/* L78 75: Bottom right corner */}
-                {/* L58 75: Bottom left of this triangle */}
-                {/* To make the right slant open/gap: We draw base and left side, then partial right side? */}
-                {/* Or user said "right slant not fully connected to bottom right line" */}
-                {/* Let's interpret: The path goes from Top -> Bottom Right (Gap) -> Bottom Left -> Top */}
-                <path d="M58 35 L78 75 M78 75 L53 75" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-                {/* Right slant partial line - leaving 1/3 gap from top */}
-                <path d="M58 35 L70 59" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" />
+                {/* Right Triangle - Corrected Right Slant Gap */}
+                {/* The user says: "Right slant has line, but only 2/3 length" */}
+                {/* "Not left slant" -> The left side of this triangle (internal side) is solid. */}
+                {/* Shape: Top(58, 35) -> Bottom Right(78, 75) -> Bottom Left(53, 75) -> Back to Top */}
+                {/* Right Slant: From Top(58,35) to Bottom Right(78,75). This line should have a gap at the bottom? Or top? */}
+                {/* "Right slant not fully connected to bottom right line... 1/3 empty" usually means the line stops before hitting bottom corner. */}
+                
+                {/* Let's draw: */}
+                {/* 1. Base + Left side (Solid) */}
+                <path d="M53 75 L78 75 M53 75 L58 35" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+                
+                {/* 2. Right Slant (Partial) - From Top down to 2/3 */}
+                <path d="M58 35 L71.3 61.6" fill="none" stroke="white" strokeWidth="4" strokeLinecap="round" />
              </svg>
              
              {/* Ambient Glow */}
