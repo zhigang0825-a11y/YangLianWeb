@@ -205,10 +205,10 @@ const App: React.FC = () => {
             {/* Intro Subtitle */}
             <div className="max-w-2xl px-4 animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
               <p className="text-cyan-200/80 font-['Press_Start_2P'] text-[0.5rem] md:text-[0.8rem] leading-loose tracking-widest">
-                DATA INFRASTRUCTURE FOR THE <span className="text-cyan-400">WEB3</span> ERA.
+                OceanChain – <span className="text-cyan-400">WEB3's</span> Airdrop Engine.
                 <br />
                 <span className="font-sans font-black tracking-[0.2em] text-cyan-100/90 text-[0.7rem] md:text-[1rem] inline-block mt-2 mb-1">
-                  Web3 时代的数据基础设施
+                  洋链 —— Web3 空投先锋
                 </span>
                 <br className="block my-2" />
                 DECENTRALIZED. SECURE. LIMITLESS.
