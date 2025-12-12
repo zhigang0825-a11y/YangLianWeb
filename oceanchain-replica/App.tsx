@@ -211,10 +211,14 @@ const App: React.FC = () => {
                   洋链 —— Web3 空投先锋
                 </span>
                 <br className="block my-2" />
-                DECENTRALIZED. SECURE. LIMITLESS.
+                Real on-chain tasks.Real interaction data.Real early hype.Launch Projects to the Moon 
+                Fastest airdrop guides for users. Authentic growth for projects.
+                News + Forum coming soon.
                 <br />
                 <span className="font-sans font-black tracking-[0.2em] text-cyan-100/90 text-[0.7rem] md:text-[1rem] inline-block mt-2">
-                  去中心化 · 安全 · 无限
+                  真链上交互，真交互数据，真早期热度，助力项目起飞
+                  全面详细空投教程，项目最纯增长引擎
+                  新闻站 + 论坛即将上线
                 </span>
               </p>
             </div>
