@@ -40,4 +40,63 @@
         SELECT id, title, location, type, description, apply_url FROM job ORDER BY id ASC
     </select>
 
+    <!-- JOB CRUD -->
+    <insert id="insertJob" parameterType="com.oceanchain.backend.pojo.Job" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO job (title, location, type, description, apply_url)
+        VALUES (#{title}, #{loc}, #{type}, #{desc}, #{applyUrl})
+    </insert>
+
+    <update id="updateJob" parameterType="com.oceanchain.backend.pojo.Job">
+        UPDATE job
+        SET title = #{title},
+            location = #{loc},
+            type = #{type},
+            description = #{desc},
+            apply_url = #{applyUrl}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteJob">
+        DELETE FROM job WHERE id = #{id}
+    </delete>
+
+    <!-- NEWS CRUD -->
+    <insert id="insertNews" parameterType="com.oceanchain.backend.pojo.News" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO news (publish_date, title, description, img_url)
+        VALUES (#{date}, #{title}, #{desc}, #{img})
+    </insert>
+
+    <update id="updateNews" parameterType="com.oceanchain.backend.pojo.News">
+        UPDATE news
+        SET publish_date = #{date},
+            title = #{title},
+            description = #{desc},
+            img_url = #{img}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteNews">
+        DELETE FROM news WHERE id = #{id}
+    </delete>
+
+    <!-- TEAM CRUD -->
+    <insert id="insertTeam" parameterType="com.oceanchain.backend.pojo.TeamMember" useGeneratedKeys="true" keyProperty="dbId">
+        INSERT INTO team (display_id, name, role, img_url, description)
+        VALUES (#{id}, #{name}, #{role}, #{img}, #{desc})
+    </insert>
+
+    <update id="updateTeam" parameterType="com.oceanchain.backend.pojo.TeamMember">
+        UPDATE team
+        SET display_id = #{id},
+            name = #{name},
+            role = #{role},
+            img_url = #{img},
+            description = #{desc}
+        WHERE id = #{dbId}
+    </update>
+
+    <delete id="deleteTeam">
+        DELETE FROM team WHERE id = #{dbId}
+    </delete>
+
 </mapper>

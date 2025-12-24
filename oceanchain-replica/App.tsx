@@ -26,7 +26,15 @@ const JOBS_DATA = [
 
 const App: React.FC = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [activePage, setActivePage] = useState('intro');
+  const [activePage, setActivePage] = useState(() => {
+    return sessionStorage.getItem('oceanchain_active_page') || 'intro';
+  });
+  
+  // Persist activePage state
+  useEffect(() => {
+    sessionStorage.setItem('oceanchain_active_page', activePage);
+  }, [activePage]);
+
   const [selectedNews, setSelectedNews] = useState<any>(null);
   const [selectedMember, setSelectedMember] = useState<any>(null);
   const [selectedJob, setSelectedJob] = useState<any>(null);
@@ -38,6 +46,16 @@ const App: React.FC = () => {
   const [jobsList, setJobsList] = useState<any[]>([]);
 
   const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+
+  const formatJobType = (type: string) => {
+    const map: Record<string, string> = {
+      'FULL-TIME': '全职',
+      'PART-TIME': '兼职',
+      'CONTRACT': '合同',
+      'INTERNSHIP': '实习'
+    };
+    return map[type] || type;
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -327,10 +345,10 @@ const App: React.FC = () => {
                       <div className="flex gap-4 justify-center md:justify-start text-[8px] md:text-[10px] text-cyan-500/80 font-bold tracking-wider">
                       <span>{job.loc}</span>
                       <span>/</span>
-                      <span>{job.type}</span>
+                      <span>{formatJobType(job.type)}</span>
                     </div>
                   </div>
-                    <button 
+                    <button  
                       onClick={() => handleNavigate('job-detail', job)}
                       className="w-full md:w-auto px-6 py-3 border border-cyan-500 text-cyan-500 font-['Press_Start_2P'] text-[10px] hover:bg-cyan-500 hover:text-black transition-all duration-200"
                     >
@@ -375,7 +393,7 @@ const App: React.FC = () => {
                 >
                   <span>{selectedJob.loc}</span>
                   <span>/</span>
-                  <span>{selectedJob.type}</span>
+                  <span>{formatJobType(selectedJob.type)}</span>
                 </div>
               </div>
               
